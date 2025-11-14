@@ -102,7 +102,7 @@ export default function Experience() {
   const y = useTransform(scrollYProgress, [0, 0.5], [50, 0]);
 
   return (
-    <section ref={ref} id="experience" className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-[#1e1e2e] relative overflow-hidden">
+    <section ref={ref} id="experience" className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-[#1e1e2e] relative overflow-hidden" itemScope itemType="https://schema.org/Person">
       {/* Cat pixels */}
       <CatPixel className="absolute top-20 right-20 z-0" delay={0.3} />
       <CatPixel className="absolute bottom-32 left-16 z-0" delay={0.5} />
@@ -146,7 +146,7 @@ export default function Experience() {
           </p>
         </motion.div>
 
-        {/* Software Engineering Experience - Featured Section */}
+        {/* Software Engineering Experience - Timeline Layout */}
         <div className="mb-24">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -163,90 +163,93 @@ export default function Experience() {
             <p className="text-[#bac2de] text-lg">4+ years building scalable systems and enterprise applications</p>
           </motion.div>
 
-          <div className="space-y-8">
-            {softwareExperiences.map((exp, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ 
-                  duration: 0.8, 
-                  delay: index * 0.2,
-                  ease: appleEase
-                }}
-                className="relative"
-              >
+          {/* Vertical Stacked Layout */}
+          <div className="max-w-4xl mx-auto">
+            <div className="space-y-8">
+              {softwareExperiences.map((exp, index) => (
                 <motion.div
-                  className="p-8 bg-gradient-to-br from-[#313244] to-[#181825] border-4 border-[#cba6f7] pixel-border pixel-shadow hover:border-[#89b4fa] transition-all relative overflow-hidden group"
-                  style={{ borderRadius: '0' }}
-                  whileHover={{ scale: 1.01, y: -2 }}
+                  key={index}
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-50px' }}
+                  transition={{ 
+                    duration: 0.8, 
+                    delay: index * 0.2,
+                    ease: appleEase
+                  }}
+                  className="relative"
                 >
-                  {/* Animated background gradient on hover */}
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-br from-[#cba6f7]/5 to-[#89b4fa]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                  />
-                  
-                  <div className="relative z-10">
-                    <div className="flex items-start justify-between mb-6">
-                      <div className="flex-1">
+                  <article itemScope itemType="https://schema.org/OrganizationRole">
+                    <motion.div
+                      className="p-8 bg-gradient-to-br from-[#313244] to-[#181825] border-4 border-[#cba6f7] pixel-border pixel-shadow hover:border-[#89b4fa] transition-all relative overflow-hidden group"
+                      style={{ borderRadius: '0' }}
+                      whileHover={{ scale: 1.01, y: -2 }}
+                    >
+                      {/* Animated background gradient on hover */}
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-br from-[#cba6f7]/5 to-[#89b4fa]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                      />
+                      
+                      <div className="relative z-10">
                         <div className="flex items-center gap-3 mb-2">
                           <div className="w-2 h-2 bg-[#cba6f7] pixel-border border border-[#cba6f7]" style={{ borderRadius: '0' }} />
-                          <h3 className="text-2xl font-bold text-[#cdd6f4]">{exp.title}</h3>
+                          <h3 className="text-2xl font-bold text-[#cdd6f4]" itemProp="roleName">{exp.title}</h3>
                         </div>
-                        <div className="flex items-center text-[#89b4fa] mb-3 ml-5">
+                        <div className="flex items-center text-[#89b4fa] mb-3 ml-5" itemScope itemType="https://schema.org/Organization">
                           <Briefcase size={18} className="mr-2" />
-                          <span className="font-semibold text-lg">{exp.company}</span>
+                          <span className="font-semibold text-lg" itemProp="name">{exp.company}</span>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-6 text-sm text-[#bac2de] mb-6 ml-5">
+                          <div className="flex items-center">
+                            <Calendar size={16} className="mr-2" />
+                            <time className="font-medium" itemProp="startDate" dateTime={exp.period.split(' - ')[0]}>
+                              {exp.period}
+                            </time>
+                          </div>
+                          <div className="flex items-center" itemScope itemType="https://schema.org/PostalAddress">
+                            <MapPin size={16} className="mr-2" />
+                            <span className="font-medium" itemProp="addressLocality">{exp.location}</span>
+                          </div>
+                        </div>
+
+                        <ul className="space-y-3 mb-6 ml-5">
+                          {exp.bullets.map((bullet, bulletIndex) => (
+                            <motion.li
+                              key={bulletIndex}
+                              initial={{ opacity: 0, x: -20 }}
+                              whileInView={{ opacity: 1, x: 0 }}
+                              viewport={{ once: true }}
+                              transition={{ duration: 0.5, ease: appleEase, delay: index * 0.2 + bulletIndex * 0.1 }}
+                              className="text-[#bac2de] leading-relaxed flex items-start"
+                            >
+                              <span className="text-[#cba6f7] mr-3 mt-1">▸</span>
+                              <span>{bullet}</span>
+                            </motion.li>
+                          ))}
+                        </ul>
+
+                        <div className="flex flex-wrap gap-3 ml-5">
+                          {exp.technologies.map((tech, techIndex) => (
+                            <motion.span
+                              key={tech}
+                              initial={{ opacity: 0, scale: 0.8 }}
+                              whileInView={{ opacity: 1, scale: 1 }}
+                              viewport={{ once: true }}
+                              transition={{ delay: index * 0.2 + techIndex * 0.05 }}
+                              className="px-4 py-2 bg-[#181825] border-2 border-[#cba6f7] text-sm text-[#cba6f7] font-medium pixel-border hover:bg-[#cba6f7]/10 transition-colors"
+                              style={{ borderRadius: '0' }}
+                            >
+                              {tech}
+                            </motion.span>
+                          ))}
                         </div>
                       </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-6 text-sm text-[#bac2de] mb-6 ml-5">
-                      <div className="flex items-center">
-                        <Calendar size={16} className="mr-2" />
-                        <span className="font-medium">{exp.period}</span>
-                      </div>
-                      <div className="flex items-center">
-                        <MapPin size={16} className="mr-2" />
-                        <span className="font-medium">{exp.location}</span>
-                      </div>
-                    </div>
-
-                    <ul className="space-y-3 mb-6 ml-5">
-                      {exp.bullets.map((bullet, bulletIndex) => (
-                        <motion.li
-                          key={bulletIndex}
-                          initial={{ opacity: 0, x: -20 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.5, ease: appleEase, delay: index * 0.2 + bulletIndex * 0.1 }}
-                          className="text-[#bac2de] leading-relaxed flex items-start"
-                        >
-                          <span className="text-[#cba6f7] mr-3 mt-1">▸</span>
-                          <span>{bullet}</span>
-                        </motion.li>
-                      ))}
-                    </ul>
-
-                    <div className="flex flex-wrap gap-3 ml-5">
-                      {exp.technologies.map((tech, techIndex) => (
-                        <motion.span
-                          key={tech}
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          whileInView={{ opacity: 1, scale: 1 }}
-                          viewport={{ once: true }}
-                          transition={{ delay: index * 0.2 + techIndex * 0.05 }}
-                          className="px-4 py-2 bg-[#181825] border-2 border-[#cba6f7] text-sm text-[#cba6f7] font-medium pixel-border hover:bg-[#cba6f7]/10 transition-colors"
-                          style={{ borderRadius: '0' }}
-                        >
-                          {tech}
-                        </motion.span>
-                      ))}
-                    </div>
-                  </div>
+                    </motion.div>
+                  </article>
                 </motion.div>
-              </motion.div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 

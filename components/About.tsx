@@ -2,7 +2,6 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
-import Image from 'next/image';
 import { Code, Database, Cloud, Smartphone, Users, MessageSquare, Target } from 'lucide-react';
 import CatPixel from './CatPixel';
 
@@ -90,108 +89,54 @@ export default function About() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.8, ease: appleEase }}
-            className="space-y-6"
-          >
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: appleEase, delay: 0.2 }}
-              className="text-lg text-[#bac2de] leading-relaxed"
-            >
-              I&apos;m a full-stack developer with 4 years of experience building financial and business applications that power large-scale enterprises. I specialize in distributed systems, system design, and full-stack modernization using JavaScript, TypeScript, C#, and SQL.
-            </motion.p>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: appleEase, delay: 0.3 }}
-              className="text-lg text-[#bac2de] leading-relaxed"
-            >
-              Currently pursuing my Master&apos;s in Computer Science at Stony Brook University, I&apos;m passionate about optimization, load balancing, and building fault-tolerant distributed systems. My goal is to build scalable, distributed, and optimized systems — aiming for high-impact roles at FAANG or similar companies.
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: appleEase, delay: 0.4 }}
-              className="flex flex-wrap gap-3 mt-8"
-            >
-              {['TypeScript', 'JavaScript', 'C++', 'C#', 'Go', 'Python', 'React', 'Node.js', '.NET Core', 'AWS', 'Azure', 'Docker', 'PostgreSQL', 'MongoDB', 'gRPC', 'Paxos', 'Raft'].map((tech, idx) => (
-                <motion.span
-                  key={tech}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.3, ease: appleEase, delay: 0.4 + idx * 0.03 }}
-                  className="px-4 py-2 bg-[#313244] border-2 border-[#cba6f7] text-sm text-[#cba6f7] font-semibold pixel-border pixel-button"
-                  style={{ borderRadius: '0' }}
-                  whileHover={{ scale: 1.05, borderColor: '#89b4fa' }}
-                >
-                  {tech}
-                </motion.span>
-              ))}
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.8, ease: appleEase }}
+          className="max-w-4xl mx-auto mb-16"
+        >
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.8, ease: appleEase, delay: 0.2 }}
-            className="relative"
+            className="text-lg text-[#bac2de] leading-relaxed mb-6"
           >
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.4, ease: appleEase }}
-              className="relative aspect-[4/3] overflow-hidden pixel-border border-4 border-[#cba6f7] pixel-shadow"
-              style={{ borderRadius: '0' }}
-            >
-              <Image
-                src="/images/profile_outdoor.jpg"
-                alt="Viraj Chogle"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-                style={{
-                  filter: 'contrast(1.1) saturate(0.85) brightness(0.9)',
-                  imageRendering: 'pixelated'
-                }}
-              />
-              <div className="absolute inset-0 opacity-15" style={{
-                backgroundImage: `
-                  repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(255, 255, 255, 0.05) 4px, rgba(255, 255, 255, 0.05) 8px),
-                  repeating-linear-gradient(90deg, transparent, transparent 4px, rgba(255, 255, 255, 0.05) 4px, rgba(255, 255, 255, 0.05) 8px)
-                `,
-                backgroundSize: '8px 8px',
-                imageRendering: 'pixelated',
-                pointerEvents: 'none'
-              }} />
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, ease: appleEase, delay: 0.5 }}
-              className="absolute -top-3 -right-3 w-6 h-6 bg-[#89b4fa] pixel-border border-2 border-[#89b4fa]"
-              style={{ borderRadius: '0' }}
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, ease: appleEase, delay: 0.6 }}
-              className="absolute -bottom-3 -left-3 w-6 h-6 bg-[#cba6f7] pixel-border border-2 border-[#cba6f7]"
-              style={{ borderRadius: '0' }}
-            />
+            I&apos;m a full-stack developer with 4 years of experience building financial and business applications that power large-scale enterprises. I specialize in distributed systems, system design, and full-stack modernization using JavaScript, TypeScript, C#, and SQL.
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: appleEase, delay: 0.3 }}
+            className="text-lg text-[#bac2de] leading-relaxed mb-8"
+          >
+            Currently pursuing my Master&apos;s in Computer Science at Stony Brook University, I&apos;m passionate about optimization, load balancing, and building fault-tolerant distributed systems. My goal is to build scalable, distributed, and optimized systems — aiming for high-impact roles at FAANG or similar companies.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: appleEase, delay: 0.4 }}
+            className="flex flex-wrap gap-3"
+          >
+            {['TypeScript', 'JavaScript', 'C++', 'C#', 'Go', 'Python', 'React', 'Node.js', '.NET Core', 'AWS', 'Azure', 'Docker', 'PostgreSQL', 'MongoDB', 'gRPC', 'Paxos', 'Raft'].map((tech, idx) => (
+              <motion.span
+                key={tech}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.3, ease: appleEase, delay: 0.4 + idx * 0.03 }}
+                className="px-4 py-2 bg-[#313244] border-2 border-[#cba6f7] text-sm text-[#cba6f7] font-semibold pixel-border pixel-button"
+                style={{ borderRadius: '0' }}
+                whileHover={{ scale: 1.05, borderColor: '#89b4fa' }}
+              >
+                {tech}
+              </motion.span>
+            ))}
           </motion.div>
-        </div>
+        </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}

@@ -81,7 +81,7 @@ export default function Hero() {
             >
               <Image
                 src="/images/profile-portrait.jpg"
-                alt="Viraj Chogle"
+                alt="Viraj Chogle - Software Engineer and Full-Stack Developer specializing in distributed systems"
                 fill
                 className="object-cover scale-125"
                 priority
@@ -207,16 +207,6 @@ export default function Hero() {
                 transition={{ duration: 0.2, ease: appleEase }}
               >
                 View My Work
-              </motion.button>
-              <motion.button
-                onClick={() => scrollToSection('contact')}
-                className="px-8 py-4 bg-[#313244] border-4 border-[#89b4fa] font-semibold text-[#89b4fa] pixel-button pixel-shadow hover:bg-[#45475a] transition-colors"
-                style={{ borderRadius: '0' }}
-                whileHover={{ scale: 1.02, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.2, ease: appleEase }}
-              >
-                Get In Touch
               </motion.button>
             </motion.div>
           </motion.div>

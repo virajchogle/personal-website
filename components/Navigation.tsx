@@ -11,7 +11,6 @@ const navItems = [
   { name: 'Projects', href: '#projects' },
   { name: 'Education', href: '#education' },
   { name: 'Extracurriculars', href: '#extracurriculars' },
-  { name: 'Contact', href: '#contact' },
 ];
 
 export default function Navigation() {
@@ -42,11 +41,12 @@ export default function Navigation() {
         <div className="flex items-center justify-between h-16 md:h-20">
           <motion.a
             href="#home"
-            className="text-2xl font-bold bg-gradient-to-r from-[#cba6f7] via-[#89b4fa] to-[#fab387] bg-clip-text text-transparent"
+            className="text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-[#cba6f7] via-[#89b4fa] to-[#fab387] bg-clip-text text-transparent"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            Building Distributed Systems
+            <span className="hidden sm:inline">Building Distributed Systems</span>
+            <span className="sm:hidden">Viraj Chogle</span>
           </motion.a>
 
           {/* Desktop Navigation */}

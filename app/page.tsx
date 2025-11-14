@@ -7,7 +7,6 @@ import Experience from '@/components/Experience';
 import Projects from '@/components/Projects';
 import Education from '@/components/Education';
 import Extracurriculars from '@/components/Extracurriculars';
-import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 
 export default function Home() {
@@ -20,7 +19,6 @@ export default function Home() {
       <Projects />
       <Education />
       <Extracurriculars />
-      <Contact />
       <Footer />
     </main>
   );
